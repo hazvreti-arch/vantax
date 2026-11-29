@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import timedelta
 from functools import wraps
 import secrets,time,threading,json,shutil,subprocess,re,os
-from core.config import DOWNLOAD_DIR,PORT,HOST
+from config import DOWNLOAD_DIR, PORT, HOST
 from core.database import *
 from core.tasks import manager
 from core.engine import inspect_url,dependencies,probe_media
