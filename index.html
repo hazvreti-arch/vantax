@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060a"><meta name="description" content="VANTA ULTRA PRO MAX kişisel medya merkezi"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/static/icons/vanta.svg" type="image/svg+xml"><meta name="color-scheme" content="dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>VANTA ULTRA PRO MAX · Media Center</title><link rel="stylesheet" href="/static/css/app.css?v=15ultrapro">
+</head>
+<body data-role="{{ role }}">
+<header class="topbar">
+  <div class="brand compact"><span class="brand-mark">V</span><div><b>VANTA</b><small>ULTRA PRO MAX</small></div></div>
+  <div class="top-center"><span class="status-pulse"></span><span>System online</span><i></i><span id="topQueue">0 active</span><span class="top-separator"></span><span class="top-command">⌘ K</span></div>
+  <div class="top-actions"><span class="live-dot">● LIVE</span><button id="notifyBtn" class="ghost top-logout" title="Bildirimleri aç">Bildirimler</button><button id="installBtn" class="ghost top-logout hidden">Yükle</button><button id="profileBtn" class="avatar">{{ username[:1]|upper }}</button><button id="logoutBtn" class="ghost top-logout">Çıkış</button></div>
+</header>
+<main class="app-shell">
+<aside class="sidebar">
+  <div class="side-label">WORKSPACE</div>
+  <button class="nav active" data-view="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+  <button class="nav" data-view="downloads"><span class="nav-icon">↯</span><span>Downloads</span><em id="sideActive">0</em></button>
+  <button class="nav" data-view="library"><span class="nav-icon">▣</span><span>Library</span></button>
+  <button class="nav" data-view="analytics"><span class="nav-icon">◒</span><span>Analytics</span></button>
+  <button class="nav" data-view="presets"><span class="nav-icon">✦</span><span>Presets</span></button>
+  <button class="nav" data-view="settings"><span class="nav-icon">⚙</span><span>Ayarlar</span></button>
+  {% if role=='admin' %}<button class="nav" data-view="admin"><span class="nav-icon">♛</span><span>Admin</span></button>{% endif %}
+  <div class="side-spacer"></div>
+  <div class="side-storage"><div><span>Storage</span><b>VANTA</b></div><div class="storage-line"><i style="width:36%"></i></div><small>Your media stays yours</small></div>
+  <div class="user-chip"><span class="avatar mini">{{ username[:1]|upper }}</span><div><b>{{ username }}</b><small>{{ role }}</small></div><span class="chev">›</span></div>
+</aside>
+<section class="content">
+<div id="view-dashboard" class="view active">
+  <section class="hero hero-premium">
+    <div class="hero-grid"></div><div class="hero-glow glow-a"></div><div class="hero-glow glow-b"></div>
+    <div class="hero-copy"><div class="hero-brandline"><span class="hero-live"><i></i> VANTA ULTRA ENGINE / ONLINE</span><span class="hero-version">V16.1 · MAX ENGINE</span></div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> SMART DOWNLOAD ENGINE</div>
+      <h1>Medyanı <span>kontrol et.</span><br>Kaliteyi gerçekten gör.</h1>
+      <p>Gerçek format analizi · canlı kuyruk · doğrulanmış çıktı</p>
+      <div class="hero-tags"><span>2K</span><span>120 FPS</span><span>MP3</span><span>Live Queue</span></div>
+    </div>
+    <div class="hero-orb"><div class="orb-shadow"></div><div class="orb-core"><span>V</span><small>VANTA</small></div><div class="orb-ring r1"></div><div class="orb-ring r2"></div></div>
+  </section>
+  <section class="clipboard-launch" aria-label="Panodan hızlı indirme">
+    <div class="clipboard-copy"><span class="panel-kicker">ONE TAP DOWNLOAD</span><h2>Panodaki videoyu indir</h2><p>Bağlantıyı kopyala, parlak küreye dokun. VANTA indirmeyi kuyruğa eklesin.</p></div>
+    <button id="clipboardOrb" class="clipboard-orb" type="button" aria-label="Panodaki bağlantıyı oku ve indir">
+      <span class="clipboard-orb-halo"></span><span class="clipboard-orb-core"><span class="clipboard-download-icon">↓</span><small>VANTA</small></span>
+    </button>
+    <div id="clipboardStatus" class="clipboard-status" aria-live="polite">DOKUN VE İNDİR</div>
+  </section>
+  <section class="download-box premium-panel download-focus">
+    <div class="panel-top"><div><span class="panel-kicker">QUICK DOWNLOAD</span><h2>Yeni indirme</h2></div><span class="secure-pill">⌁ Secure</span></div>
+    <div class="url-row"><div class="url-input-wrap"><span>↗</span><input id="urlInput" placeholder="YouTube, TikTok veya desteklenen medya URL'si…" autocomplete="off"></div><button id="inspectBtn" class="ghost inspect-btn">Analiz et</button></div>
+    <div id="inspectPanel" class="inspect hidden"></div>
+    <div class="control-caption"><span>OUTPUT PROFILE</span><small>Kaynak destekliyorsa maksimum gerçek kalite</small></div><div class="controls">
+      <label>İçerik<select id="mode"><option value="video">Video</option><option value="audio">MP3 / Audio</option></select></label>
+      <label>Kalite<select id="quality"><option value="best">En iyi mevcut</option><option value="4320">8K · 4320p</option><option value="2160">4K · 2160p</option><option value="1440">2K · 1440p</option><option value="1080">1080p</option><option value="720">720p</option><option value="576">576p</option><option value="540">540p</option><option value="480">480p</option><option value="360">360p</option><option value="240">240p</option><option value="144">144p</option></select></label>
+      <label>Motor profili<select id="enginePreset"><option value="balanced" selected>Dengeli · önerilen</option><option value="fast">Hızlı · parçalı akışlarda</option><option value="quality">Dayanıklı · daha çok yeniden deneme</option></select></label>
+      <label>FPS<select id="fps"><option value="best">Kaynak</option><option value="240">240 FPS</option><option value="144">144 FPS</option><option value="120">120 FPS</option><option value="100">100 FPS</option><option value="60">60 FPS</option><option value="50">50 FPS</option><option value="30">30 FPS</option><option value="25">25 FPS</option><option value="24">24 FPS</option></select></label>
+      <label class="switch"><input id="fallback" type="checkbox"><span></span><b>Akıllı fallback</b></label>
+      <button id="downloadBtn" class="primary download-primary"><span>İndirmeyi başlat</span><b>↗</b></button>
+    </div>
+    <div id="formatTruth" class="truth"></div>
+    <details class="batch-panel"><summary>Batch indirme <span>en fazla 6 bağlantı</span></summary>
+      <textarea id="batchUrls" rows="3" placeholder="Her satıra bir video bağlantısı yapıştır"></textarea>
+      <button id="batchDownloadBtn" class="ghost">Toplu indirmeyi başlat ↗</button>
+    </details>
+  </section>
+  <section class="stats-grid">
+    <article class="metric-card"><div class="metric-icon violet"><span>↯</span></div><div><small>TÜM İNDİRMELER</small><strong id="statTotal">0</strong></div><span class="metric-tail">TOTAL</span></article>
+    <article class="metric-card"><div class="metric-icon green">✓</div><div><small>TAMAMLANDI</small><strong id="statDone">0</strong></div><span class="metric-tail">DONE</span></article>
+    <article class="metric-card"><div class="metric-icon amber">◌</div><div><small>AKTİF</small><strong id="statActive">0</strong></div><span class="metric-tail">LIVE</span></article>
+    <article class="metric-card"><div class="metric-icon blue">◫</div><div><small>TOPLAM VERİ</small><strong id="statBytes">0 B</strong></div><span class="metric-tail">DATA</span></article>
+  </section>
+  <section class="section-head download-head"><div class="live-strip"><span></span> LIVE SYNC <b id="liveClock">--:--</b></div><div><div class="eyebrow">REAL TIME</div><h2>İndirme merkezi</h2><p>Görevler burada canlı olarak güncellenir</p></div><div class="actions"><button id="bulkRetry" class="ghost">↻ Tekrar dene</button><button id="bulkCancel" class="ghost">× İptal</button><button id="clearDone" class="ghost">Temizle</button></div></section>
+  <div id="taskList" class="task-list"></div>
+</div>
+<div id="view-downloads" class="view"></div>
+<div id="view-library" class="view">
+  <section class="section-head page-head"><div class="page-title-wrap"><div><div class="eyebrow">YOUR MEDIA</div><h2>Library</h2><p>İndirdiğin her şey, tek yerde.</p></div><div class="page-title-mark">LIBRARY<span>01</span></div></div><button id="refreshLibrary" class="ghost">↻ Yenile</button></section>
+  <div class="library-toolbar"><div class="search-wrap"><span>⌕</span><input id="librarySearch" placeholder="Medya ara…"></div><select id="libraryFilter"><option value="all">Tümü</option><option value="video">Videos</option><option value="audio">Music</option></select></div>
+  <div id="libraryGrid" class="library-grid"></div>
+</div>
+<div id="view-analytics" class="view"><section class="section-head page-head"><div><div class="eyebrow">INSIGHTS</div><h2>Analytics</h2><p>İndirme alışkanlıklarını tek bakışta gör.</p></div></section><div class="analytics-grid" id="analyticsGrid"></div><div class="chart-card"><div class="chart-head"><div><span class="panel-kicker">ACTIVITY</span><h3>Son 12 ay</h3></div><span class="secure-pill">Live data</span></div><div id="chart" class="bars"></div></div></div>
+<div id="view-presets" class="view"><section class="section-head page-head"><div><div class="eyebrow">ONE CLICK</div><h2>Presets</h2><p>Favori ayarlarını kaydet, tek dokunuşla kullan.</p></div></section><div id="presetGrid" class="preset-grid"></div><form id="presetForm" class="inline-form"><input name="name" placeholder="Preset adı"><select name="mode"><option value="video">Video</option><option value="audio">MP3</option></select><select name="quality"><option value="best">Best</option><option value="4320">4320p</option><option value="2160">2160p</option><option value="1440">1440p</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select><select name="fps"><option value="best">Kaynak FPS</option><option value="240">240</option><option value="144">144</option><option value="120">120</option><option value="60">60</option><option value="50">50</option><option value="30">30</option><option value="25">25</option><option value="24">24</option></select><button class="primary">Preset oluştur</button></form></div>
+<div id="view-settings" class="view"><section class="section-head page-head"><div><div class="eyebrow">PERSONALIZATION</div><h2>Ayarlar</h2><p>Görünümünü ve indirme tercihlerini özelleştir.</p></div></section><section class="settings-grid"><article class="settings-card"><h3>Görünüm</h3><label>Tema<select id="settingTheme"><option value="midnight">Midnight</option><option value="oled">OLED Black</option><option value="graphite">Graphite</option></select></label><label>Vurgu rengi<select id="settingAccent"><option value="violet">Neon Violet</option><option value="cyan">Cyan</option><option value="blue">Electric Blue</option><option value="rose">Rose</option><option value="amber">Amber</option></select></label><label>Varsayılan içerik<select id="settingMode"><option value="video">Video</option><option value="audio">Ses / MP3</option></select></label><label>Varsayılan kalite<select id="settingQuality"><option value="best">En iyi mevcut</option><option value="4320">4320p</option><option value="2160">2160p</option><option value="1440">1440p</option><option value="1080">1080p</option><option value="720">720p</option><option value="576">576p</option><option value="540">540p</option><option value="480">480p</option><option value="360">360p</option><option value="240">240p</option><option value="144">144p</option></select></label><label>Varsayılan FPS<select id="settingFps"><option value="best">Kaynak</option><option value="240">240 FPS</option><option value="144">144 FPS</option><option value="120">120 FPS</option><option value="100">100 FPS</option><option value="60">60 FPS</option><option value="50">50 FPS</option><option value="30">30 FPS</option><option value="25">25 FPS</option><option value="24">24 FPS</option></select></label><label class="setting-check"><input id="settingNotifications" type="checkbox"> İndirme tamamlanınca bildirim göster</label><button id="saveSettings" class="primary">Ayarları kaydet</button></article><article class="settings-card"><h3>Depolama yöneticisi</h3><p>İndirilen ve dönüştürülen dosyaları yönet.</p><div id="storageSummary" class="storage-summary">Depolama bilgisi yükleniyor…</div><div id="storageFiles" class="storage-files"></div><button id="refreshStorage" class="ghost">Depolamayı yenile</button></article><article class="settings-card"><h3>Video / ses dönüştürme</h3><p>Library içindeki bir dosyada “Dönüştür” seçeneğini kullan. Dönüştürme FFmpeg gerektirir.</p><div class="info-note">Desteklenen hedefler: MP4, MP3, M4A, WAV ve WebM. Kaynak dosya korunur.</div><button id="checkSystem" class="ghost">Sistem bağımlılıklarını kontrol et</button><div id="systemInfo" class="storage-summary"></div></article></section></div>
+<div id="view-admin" class="view"><section class="section-head page-head"><div><div class="eyebrow">CONTROL ROOM</div><h2>Admin Center</h2><p>Sistem durumunu ve kullanıcıları yönet.</p></div></section><div id="adminGrid" class="admin-grid"></div></div>
+</section></main>
+<nav class="mobile-nav"><button data-view="dashboard">⌂<span>Home</span></button><button data-view="downloads">↯<span>Tasks</span></button><button data-view="library">▣<span>Library</span></button><button data-view="analytics">◒<span>Stats</span></button><button data-view="presets">✦<span>Presets</span></button><button data-view="settings">⚙<span>Ayarlar</span></button></nav>
+<div id="player" class="player hidden"><div><b id="playerName">Media</b><small id="playerMeta"></small></div><audio id="audioPlayer" controls></audio><video id="videoPlayer" controls playsinline></video><button id="closePlayer" class="icon-btn">×</button></div>
+<div id="toast" class="toast"></div><script>window.VANTA={csrf:{{ csrf|tojson }},role:{{ role|tojson }},user:{{ username|tojson }}};</script><script src="/static/js/app.js?v=17clipboard"></script>
+</body></html>
